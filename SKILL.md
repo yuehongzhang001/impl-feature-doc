@@ -48,6 +48,15 @@ The code wins over any doc, comment, or commit message that contradicts it.
 Cite `lib/path/file.dart:line` on every non-obvious claim, and verify each
 citation resolves before you finish.
 
+**No absolute path may appear anywhere in the generated doc** — not in prose,
+citations, mermaid labels, code blocks, or example commands. This includes
+machine-specific roots (`/Users/…`, `/home/…`, `/storage/…`, `C:\…`), `~`
+expansions of them, and build or checkout directories. Absolute paths are
+machine-specific: they break for every other reader and leak the local layout.
+Every path is relative to the repo root (`lib/services/foo.dart:41`,
+`test/foo_test.dart`); when a root itself must be named, name it ("the project
+root"), do not print it.
+
 ## 2. Write the doc
 
 Snake_case filename matching the feature. English only. Four parts, split
@@ -132,6 +141,8 @@ rather than read as `**Unverified:**` — never present a guess as fact.
 
 - Verify every mermaid block parses (balanced quotes/brackets, no stray `|`).
 - Verify every cited `file:line` exists and still points at the claimed code.
+- Grep the finished doc for absolute paths (`/Users/`, `/home/`, `/storage/`,
+  `~/`, drive letters) and rewrite any hit as a repo-relative path.
 - Report to the user: doc path, the boundary you set, how many test cases and
   what they cover, and the open questions from §D.
 - Do not add the doc to git or commit unless asked.

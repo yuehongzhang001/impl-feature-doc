@@ -24,4 +24,5 @@ Invoke with `/impl-feature-doc <feature>`, or just ask — it triggers on
 
 - Output goes to `doc/<feature>.md` in the current project (edit `SKILL.md` if
   your docs live elsewhere).
-- Otherwise repo-agnostic: no hardcoded project paths.
+- Otherwise repo-agnostic: no hardcoded project paths, and the generated doc
+  never contains absolute paths — every citation is repo-relative.
